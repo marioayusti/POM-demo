@@ -1,0 +1,24 @@
+<%# LEGACY FE — patients list as a plain HTML table. %>
+<p class="signed-in-banner">Signed in as <%= current_user.email %></p>
+
+<% if notice %>
+  <p class="flash-notice"><%= notice %></p>  <%# "Patient successfully added" %>
+<% end %>
+
+<h1>Patients</h1>
+<%= link_to 'Add new patient', new_patient_path %>
+
+<table id="patients-table">
+  <thead>
+    <tr><th>Last name</th><th>First name</th><th>MRN</th></tr>
+  </thead>
+  <tbody>
+    <% @patients.each do |patient| %>
+      <tr>
+        <td><%= patient.last_name %></td>
+        <td><%= patient.first_name %></td>
+        <td><%= patient.mrn %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

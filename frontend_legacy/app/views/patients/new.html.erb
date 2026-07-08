@@ -1,0 +1,18 @@
+<%# LEGACY FE — new-patient form. Selectors: Rails-generated ids. %>
+<h1>Add new patient</h1>
+
+<%= form_with model: @patient, local: true do |f| %>
+  <p>
+    <%= f.label :first_name %>
+    <%= f.text_field :first_name %>   <%# renders id="patient_first_name" %>
+  </p>
+  <p>
+    <%= f.label :last_name %>
+    <%= f.text_field :last_name %>    <%# renders id="patient_last_name" %>
+  </p>
+  <p>
+    <%= f.label :mrn, 'MRN' %>
+    <%= f.text_field :mrn %>          <%# renders id="patient_mrn" %>
+  </p>
+  <%= f.submit 'Save' %>
+<% end %>

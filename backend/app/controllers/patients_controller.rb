@@ -1,0 +1,27 @@
+# frozen_string_literal: true
+
+class PatientsController < ApplicationController
+  def index
+    @patients = Patient.order(:last_name)
+  end
+
+  def new
+    @patient = Patient.new
+  end
+
+  def create
+    @patient = Patient.new(patient_params)
+
+    if @patient.save
+      redirect_to patients_path, notice: 'Patient successfully added'
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def patient_params
+    params.require(:patient).permit(:first_name, :last_name, :mrn)
+  end
+end

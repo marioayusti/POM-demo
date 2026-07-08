@@ -1,0 +1,16 @@
+<%# LEGACY FE — classic Rails ERB form. Selectors: Rails-generated ids. %>
+<div class="login-box">
+  <h1>ClinicPad</h1>
+
+  <%= form_with url: login_path, scope: :session, local: true do |f| %>
+    <p>
+      <%= f.label :email, 'Email' %>
+      <%= f.email_field :email %>          <%# renders id="session_email" %>
+    </p>
+    <p>
+      <%= f.label :password, 'Password' %>
+      <%= f.password_field :password %>    <%# renders id="session_password" %>
+    </p>
+    <%= f.submit 'Log in' %>
+  <% end %>
+</div>
